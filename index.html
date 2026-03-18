@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Command Dashboard | Strategic Monitor</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100vh; font-family: 'Courier New', Courier, monospace; background-color: #050505; color: #00ff41; overflow: hidden; }
+        .container { display: flex; flex-direction: column; height: 100%; }
+        .top-row { display: flex; flex: 0 0 35%; border-bottom: 2px solid #333; }
+        .bottom-row { flex: 1; }
+        iframe { width: 100%; height: 100%; border: none; background: #000; filter: grayscale(15%) contrast(1.1); }
+        .panel { flex: 1; border-right: 1px solid #222; position: relative; background: #000; }
+        .terminal-panel { flex: 1.2; padding: 12px; overflow-y: auto; font-size: 13px; line-height: 1.5; }
+        .label { position: absolute; top: 0; right: 0; background: #b22222; color: white; padding: 2px 10px; font-size: 10px; font-family: sans-serif; font-weight: bold; z-index: 20; border-bottom-left-radius: 4px; }
+        .news-entry { margin-bottom: 10px; border-left: 2px solid #00ff41; padding-left: 10px; animation: fadeIn 0.5s ease-in; }
+        .timestamp { color: #888; font-size: 11px; margin-right: 5px; }
+        .alert { color: #ff3333; font-weight: bold; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-5px); } to { opacity: 1; transform: translateX(0); } }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #222; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-row">
+        <div class="panel">
+            <div class="label">ECON_INTEL: WAR_COST</div>
+            <iframe src="https://iran-cost-ticker.com/"></iframe>
+        </div>
+        <div class="panel">
+            <div class="label">COMMODITY: GAS_RBOB</div>
+            <iframe src="https://tradingeconomics.com/commodity/gasoline"></iframe>
+        </div>
+        <div class="panel terminal-panel" id="terminal">
+            <div class="label">SIGNAL_FEED: LIVE</div>
+            <div id="feed-container">
+                <div class="news-entry"><span class="timestamp">[17:47:30]</span> <span class="alert">SYSTEM_READY:</span> All feeds initialized. Monitoring Joseph Kent resignation fallout.</div>
+                <div class="news-entry"><span class="timestamp">[17:42:01]</span> <span class="alert">URGENT:</span> NCTC Director Joseph Kent confirms resignation.</div>
+                <div class="news-entry"><span class="timestamp">[17:35:14]</span> Crude futures jump 4% following Kent's allegations.</div>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-row">
+        <div class="panel" style="border-right: none;">
+            <div class="label">GEOSPATIAL: THEATER_MAP</div>
+            <iframe src="https://www.worldmonitor.app/?lat=19.4468&lon=0.0000&zoom=1.44&view=global&timeRange=7d&layers=sanctions%2Cweather%2Ceconomic%2Cwaterways%2Coutages%2Cmilitary%2Cnatural%2CiranAttacks"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const terminal = document.getElementById('feed-container');
+    const alerts = [
+        "White House Press Briefing scheduled for 19:00 EST.",
+        "Regional markets showing volatility in response to NCTC exit.",
+        "Operation Epic Fury: Increased naval activity in Strait of Hormuz.",
+        "Cyber-outage reported in Tehran power grid; origin unknown.",
+        "Unconfirmed reports of secondary resignations within Intelligence Community."
+    ];
+
+    function addAlert() {
+        const now = new Date();
+        const time = now.toTimeString().split(' ')[0];
+        const newEntry = document.createElement('div');
+        newEntry.className = 'news-entry';
+        newEntry.innerHTML = `<span class="timestamp">[${time}]</span> ALERT: ${alerts[Math.floor(Math.random() * alerts.length)]}`;
+        terminal.prepend(newEntry);
+        if (terminal.children.length > 20) terminal.lastElementChild.remove();
+    }
+    setInterval(addAlert, 12000);
+</script>
+</body>
+</html>
